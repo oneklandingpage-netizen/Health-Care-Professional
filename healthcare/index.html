@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veronica Kuno | Pharmaceutical Specialist</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f0f4f8;
+      color: #1a2e44;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: #0d2240;
+      padding: 0 60px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-name {
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 28px;
+      background: #3a5a7a;
+    }
+
+    .nav-title {
+      color: #7fafc8;
+      font-size: 0.85rem;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .nav-links a {
+      color: #c8d8e8;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: #fff; }
+
+    .nav-contact-btn {
+      background: #14a86b;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 24px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: #0d2240;
+      display: flex;
+      align-items: stretch;
+      min-height: 520px;
+      overflow: hidden;
+    }
+
+    .hero-photo-col {
+      width: 42%;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .hero-photo-col img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      image-rendering: high-quality;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      transform: translateZ(0);
+      filter: contrast(1.08) saturate(1.05) brightness(1.02);
+    }
+
+    /* subtle gradient overlay blending photo into dark bg */
+    .hero-photo-col::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: 80px;
+      background: linear-gradient(to right, transparent, #0d2240);
+    }
+
+    .hero-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px 80px 60px 40px;
+    }
+
+    .hero-content h1 {
+      color: #fff;
+      font-size: 2.6rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.15;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    .hero-subtitle {
+      color: #c8d8e8;
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+
+    .hero-subtitle strong { color: #fff; }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #14a86b;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 18px 36px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      align-self: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .cta-note {
+      color: #7fafc8;
+      font-size: 0.8rem;
+    }
+
+    /* ── BELOW HERO: two-column row ── */
+    .below-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-bottom: 1px solid #e2eaf2;
+    }
+
+    .below-col {
+      background: #fff;
+      padding: 48px 60px;
+    }
+
+    .below-col:first-child {
+      border-right: 1px solid #e2eaf2;
+    }
+
+    .section-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #1a2e44;
+      margin-bottom: 32px;
+    }
+
+    /* ── SPECIALTIES ── */
+    .specialties-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .specialty-card {
+      border: 1.5px solid #e2eaf2;
+      border-radius: 12px;
+      padding: 28px 12px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .specialty-card:hover {
+      border-color: #14a86b;
+      box-shadow: 0 4px 16px rgba(20,168,107,0.1);
+    }
+
+    .specialty-card svg { color: #14a86b; }
+
+    .specialty-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #1a2e44;
+      line-height: 1.4;
+    }
+
+    /* ── HCP PORTAL ── */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .portal-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .portal-icon {
+      width: 64px;
+      height: 64px;
+      border: 1.5px solid #14a86b;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portal-icon svg { color: #14a86b; }
+
+    .portal-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #1a2e44;
+      line-height: 1.4;
+    }
+
+    .portal-sub {
+      font-size: 0.65rem;
+      color: #7fafc8;
+    }
+
+    /* ── QUICK LINKS ROW ── */
+    .quick-row {
+      background: #fff;
+      padding: 40px 60px;
+      border-bottom: 1px solid #e2eaf2;
+    }
+
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 4px;
+    }
+
+    .quick-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      border: 1.5px solid #e2eaf2;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #1a2e44;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: border-color 0.2s;
+    }
+
+    .quick-link:hover { border-color: #14a86b; }
+
+    .quick-link-icon {
+      width: 38px;
+      height: 38px;
+      background: #eaf7f2;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .quick-link-icon svg { color: #14a86b; }
+
+    .quick-link-arrow { margin-left: auto; color: #b0c4d8; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d2240;
+      padding: 28px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-left {
+      color: #7fafc8;
+      font-size: 0.8rem;
+      line-height: 1.8;
+    }
+
+    .footer-left strong { color: #fff; font-size: 0.88rem; }
+
+    .footer-left a { color: #14a86b; text-decoration: none; }
+
+    .footer-right {
+      color: #3a5a7a;
+      font-size: 0.7rem;
+      text-align: right;
+      line-height: 1.7;
+    }
+
+    /* ══════════════════════════════════════
+       TABLET  ≤ 900px
+    ══════════════════════════════════════ */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; height: auto; flex-wrap: wrap; gap: 10px; padding-top: 12px; padding-bottom: 12px; }
+      .nav-links { gap: 18px; flex-wrap: wrap; }
+      .nav-links a { font-size: 0.8rem; }
+
+      .hero { flex-direction: column; min-height: unset; }
+      .hero-photo-col { width: 100%; height: 320px; }
+      .hero-photo-col::after { display: none; }
+      .hero-content { padding: 36px 32px 40px; }
+      .hero-content h1 { font-size: 2rem; }
+
+      .below-hero { grid-template-columns: 1fr; }
+      .below-col:first-child { border-right: none; border-bottom: 1px solid #e2eaf2; }
+      .below-col { padding: 36px 32px; }
+
+      .quick-row { padding: 36px 32px; }
+      .quick-links { grid-template-columns: 1fr; }
+
+      footer { padding: 24px 32px; flex-direction: column; gap: 12px; text-align: center; }
+      .footer-right { text-align: center; }
+    }
+
+    /* ══════════════════════════════════════
+       MOBILE  ≤ 520px
+    ══════════════════════════════════════ */
+    @media (max-width: 520px) {
+      nav { padding: 12px 16px; }
+      .nav-name { font-size: 0.9rem; letter-spacing: 1px; }
+      .nav-title { display: none; }
+      .nav-divider { display: none; }
+      .nav-links { gap: 12px; }
+      .nav-links a:not(.nav-contact-btn) { display: none; }
+      .nav-contact-btn { padding: 8px 16px; font-size: 0.75rem; }
+
+      .hero-photo-col { height: 260px; }
+      .hero-content { padding: 28px 16px 36px; }
+      .hero-content h1 { font-size: 1.5rem; letter-spacing: 0.5px; }
+      .hero-subtitle { font-size: 0.88rem; margin-bottom: 24px; }
+      .cta-btn { width: 100%; justify-content: center; padding: 16px 20px; font-size: 0.82rem; }
+
+      .below-col { padding: 28px 16px; }
+      .section-title { font-size: 0.72rem; margin-bottom: 20px; }
+
+      .specialties-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .specialty-card { padding: 16px 6px 14px; gap: 8px; }
+      .specialty-card svg { width: 28px; height: 28px; }
+      .specialty-label { font-size: 0.6rem; }
+
+      .portal-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .portal-icon { width: 48px; height: 48px; border-radius: 10px; }
+      .portal-icon svg { width: 22px; height: 22px; }
+      .portal-label { font-size: 0.58rem; }
+      .portal-sub { font-size: 0.55rem; }
+
+      .quick-row { padding: 28px 16px; }
+      .quick-link { padding: 14px 14px; font-size: 0.82rem; }
+
+      footer { padding: 20px 16px; gap: 10px; }
+      .footer-left { font-size: 0.75rem; }
+      .footer-right { font-size: 0.65rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-left">
+      <span class="nav-name">Veronica Kuno</span>
+      <div class="nav-divider"></div>
+      <span class="nav-title">Pharmaceutical Specialist</span>
+    </div>
+    <div class="nav-links">
+      <a href="#portfolio">Portfolio</a>
+      <a href="#rapid-request">Rapid Request</a>
+      <a href="#resources">Resources</a>
+      <a href="#contact" class="nav-contact-btn">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-photo-col">
+      <img src="profile.png" alt="Veronica Kuno" />
+    </div>
+    <div class="hero-content">
+      <h1>Accelerating Access to<br />Life-Changing Therapies</h1>
+      <p class="hero-subtitle">
+        <strong>Your Dedicated Clinical Partner.</strong> Providing rapid product access,
+        expert support, and compliant resources for healthcare providers.
+      </p>
+      <a href="#contact" class="cta-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+          <line x1="12" y1="18" x2="12.01" y2="18"/>
+        </svg>
+        Instantly Save My Contact
+      </a>
+      <p class="cta-note">Get 24/7 Access to Sample Requests &amp; Support. No typing required.</p>
+    </div>
+  </div>
+
+  <!-- KEY SPECIALTIES + HCP PORTAL -->
+  <div class="below-hero">
+
+    <div class="below-col" id="portfolio">
+      <p class="section-title">Key Specialties</p>
+      <div class="specialties-grid">
+
+        <div class="specialty-card">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="3"/>
+            <path d="M9 11v8l3-3 3 3v-8"/>
+            <circle cx="12" cy="12" r="10"/>
+          </svg>
+          <span class="specialty-label">Oncology Solutions</span>
+        </div>
+
+        <div class="specialty-card">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="specialty-label">Cardiology Access</span>
+        </div>
+
+        <div class="specialty-card">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span class="specialty-label">Immunology Support</span>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="below-col">
+      <p class="section-title">HCP Support Portal</p>
+      <div class="portal-grid">
+
+        <div class="portal-card">
+          <div class="portal-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+          </div>
+          <span class="portal-label">Sample Requests</span>
+          <span class="portal-sub">(Next-Day Delivery)</span>
+        </div>
+
+        <div class="portal-card">
+          <div class="portal-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+          </div>
+          <span class="portal-label">Clinical Data Sheets</span>
+          <span class="portal-sub">(Digital)</span>
+        </div>
+
+        <div class="portal-card">
+          <div class="portal-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"/>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+          </div>
+          <span class="portal-label">Prior Authorization</span>
+          <span class="portal-sub">(Assistance)</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- QUICK LINKS -->
+  <div class="quick-row" id="rapid-request">
+    <p class="section-title">Quick Links</p>
+    <div class="quick-links">
+
+      <a href="#portfolio" class="quick-link">
+        <div class="quick-link-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+          </svg>
+        </div>
+        Portfolio
+        <svg class="quick-link-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </a>
+
+      <a href="#rapid-request" class="quick-link">
+        <div class="quick-link-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </div>
+        Rapid Request
+        <svg class="quick-link-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </a>
+
+      <a href="#resources" class="quick-link">
+        <div class="quick-link-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+        </div>
+        Resources
+        <svg class="quick-link-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-left">
+      <strong>Veronica Kuno</strong> &mdash; Pharmaceutical Specialist<br />
+      <a href="mailto:sarah.reyes@pharma.com">sarah.reyes@pharma.com</a>
+    </div>
+    <div class="footer-right">
+      &copy; 2026 Veronica Kuno. All rights reserved.<br />
+      For Healthcare Professionals Only. Compliant with industry regulations.
+    </div>
+  </footer>
+
+</body>
+</html>
